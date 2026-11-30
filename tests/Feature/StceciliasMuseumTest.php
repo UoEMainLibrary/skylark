@@ -1,13 +1,16 @@
 <?php
 
 use App\Filament\Resources\StceciliasEvents\Pages\EditStceciliasEvent;
+use App\Filament\Resources\StceciliasPages\Pages\CreateStceciliasPage;
 use App\Filament\Resources\StceciliasPages\Pages\EditStceciliasPage;
+use App\Filament\Resources\StceciliasPages\Pages\ManageStceciliasPages;
 use App\Models\StceciliasEvent;
 use App\Models\StceciliasPage;
 use App\Models\User;
 use Database\Seeders\StceciliasMuseumSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 
@@ -293,4 +296,89 @@ it('uses a migrated article image when a blog card has no manually selected main
     ]);
 
     expect($post->blogCardImageUrl())->toBe('/storage/stcecilias/migration/story.jpg');
+});
+
+it('highlights an editor-selected event and hides the highlight as soon as the event ends', function (): void {
+    $this->freezeTime();
+    $home = StceciliasPage::factory()->create(['slug' => 'home']);
+    StceciliasEvent::factory()->create(['title' => 'Ongoing family trail', 'starts_at' => now()->subDay(), 'ends_at' => now()->addWeek()]);
+    $concert = StceciliasEvent::factory()->create(['title' => 'Featured concert', 'starts_at' => now()->addHour(), 'ends_at' => now()->addHours(2)]);
+
+    $this->get('/stcecilias')->assertDontSee('Event Highlight')->assertSee('Ongoing family trail');
+    $user = User::factory()->create();
+    config(['filament.admin_emails' => [$user->email]]);
+    Livewire::actingAs($user)->test(EditStceciliasPage::class, ['record' => $home->id])
+        ->fillForm(['highlighted_event_id' => $concert->id])
+        ->call('save')->assertHasNoFormErrors();
+
+    $this->get('/stcecilias')->assertSeeInOrder(['Event Highlight', 'Featured concert', 'Ongoing family trail'])
+        ->assertSee('href="'.route('stcecilias.museum.event', ['slug' => $concert->slug]).'"', false);
+
+    $this->travel(3)->hours();
+    $this->get('/stcecilias')->assertDontSee('Event Highlight')->assertSee('Ongoing family trail');
+});
+
+it('saves a gallery heading and preserves alignment on rich text images', function (): void {
+    Storage::fake('public')->put('display.webp', 'image');
+    $page = StceciliasPage::factory()->create([
+        'slug' => 'exhibition',
+        'gallery' => [['path' => 'display.webp', 'alt' => 'Instruments on display']],
+        'sections' => [['heading' => 'Guide', 'content' => '<p style="text-align: center"><img src="/guide.png" width="280"></p>']],
+    ]);
+    $this->get('/stcecilias/exhibition')->assertSee('Discover our spaces');
+    $user = User::factory()->create();
+    config(['filament.admin_emails' => [$user->email]]);
+    Livewire::actingAs($user)->test(EditStceciliasPage::class, ['record' => $page->id])
+        ->fillForm(['gallery_heading' => 'Exhibition photographs'])
+        ->call('save')->assertHasNoFormErrors();
+
+    $this->get('/stcecilias/exhibition')->assertSee('<h2>Exhibition photographs</h2>', false)
+        ->assertSee('aria-label="Exhibition photographs. Scroll to see all images."', false)
+        ->assertSee('<p style="text-align: center;"><img src="/guide.png" width="280"', false);
+});
+
+it('offers a blog post shortcut with the correct slug prefix', function (): void {
+    StceciliasPage::factory()->create(['slug' => 'blog']);
+    $user = User::factory()->create();
+    config(['filament.admin_emails' => [$user->email]]);
+    $this->actingAs($user)->get('/admin/stcecilias-pages')->assertSee('New blog post')->assertSee('Reorder pages');
+    $this->get('/admin/stcecilias-pages/create?blog=1')->assertSuccessful()->assertSee('blog/');
+    Livewire::test(CreateStceciliasPage::class)
+        ->fillForm(['title' => 'Instrument of the month', 'slug' => 'blog/instrument-of-the-month', 'is_visible' => true])
+        ->call('create')->assertHasNoFormErrors();
+
+    $this->get('/stcecilias/blog')->assertSee('Instrument of the month');
+});
+
+it('applies the page reorder control to the public menu', function (): void {
+    StceciliasPage::factory()->create(['slug' => 'home']);
+    $about = StceciliasPage::factory()->create(['slug' => 'about-us', 'title' => 'About the Hall', 'navigation_order' => 1]);
+    $visit = StceciliasPage::factory()->create(['slug' => 'planning-your-visit', 'title' => 'Plan a visit', 'navigation_order' => 2]);
+    $user = User::factory()->create();
+    config(['filament.admin_emails' => [$user->email]]);
+    Livewire::actingAs($user)->test(ManageStceciliasPages::class)
+        ->call('toggleTableReordering')
+        ->call('reorderTable', [$visit->id, $about->id]);
+
+    $this->get('/stcecilias')->assertSeeInOrder(['Plan a visit', 'About the Hall']);
+});
+
+it('removes the migrated QR separator while preserving other visitor content', function (): void {
+    $migration = require database_path('migrations/2026_11_27_132718_add_gallery_heading_and_highlighted_event_to_stcecilias_pages_table.php');
+    $migration->down();
+
+    $qrContent = '<p><a href="https://guides.bloombergconnects.org/">Scan the QR code below!</a><img src="/storage/stcecilias/migration/875fded67d80-stCeciliasHallTheUniversityOfEdinburgh_digital_AwarenessSign.black_.png" width="280" height="285" /></p><hr /><p>Explore the instruments.</p><hr /><p>Visitor information.</p>';
+    $sections = [
+        ['heading' => 'Using the digital guide', 'content' => $qrContent],
+        ['heading' => 'Accessibility', 'content' => '<p>Step-free access</p><hr /><p>Contact us</p>'],
+    ];
+    $page = StceciliasPage::factory()->create(['slug' => 'planning-your-visit', 'sections' => $sections]);
+    $otherPage = StceciliasPage::factory()->create(['slug' => 'another-guide', 'sections' => $sections]);
+
+    $migration->up();
+
+    $expectedSections = $sections;
+    $expectedSections[0]['content'] = str_replace('</p><hr /><p>Explore', '</p><p>Explore', $qrContent);
+    expect($page->fresh()->sections)->toBe($expectedSections)
+        ->and($otherPage->fresh()->sections)->toBe($sections);
 });

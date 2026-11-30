@@ -3,7 +3,7 @@
 @if($page->slug === 'home')
 <section class="sch-hero">
     <div class="sch-hero-copy"><p class="sch-eyebrow">Edinburgh · Since 1763</p><h1>{{ $page->title }}</h1><p class="sch-lead">{{ $page->intro }}</p><a class="sch-button" href="{{ route('stcecilias.museum.page', ['slug' => 'planning-your-visit']) }}">Plan your visit <span aria-hidden="true">↗</span></a><a class="sch-hero-events-link" href="#whats-on">See what’s on <span aria-hidden="true">↓</span></a>
-        @if($events->isNotEmpty())<a class="sch-next-event" href="#whats-on"><span>Next at the Hall · {{ $events->first()->starts_at->timezone('Europe/London')->format('d M') }}</span>{{ $events->first()->title }} <span aria-hidden="true">→</span></a>@endif
+        @if($highlightedEvent)<a class="sch-next-event" href="{{ route('stcecilias.museum.event', ['slug' => $highlightedEvent->slug]) }}"><span>Event Highlight · {{ $highlightedEvent->starts_at->timezone('Europe/London')->format('d M') }}</span>{{ $highlightedEvent->title }} <span aria-hidden="true">→</span></a>@endif
     </div>
     @if($page->imageUrl())<figure><img src="{{ $page->imageUrl() }}" alt="{{ $page->image_alt }}" fetchpriority="high" width="2000" height="1600"><figcaption>St Cecilia’s Hall · The University of Edinburgh</figcaption></figure>@endif
 </section>
@@ -53,7 +53,8 @@
             </section>
         @endforeach
         @if($page->gallery)
-            <section class="sch-content-section"><h2>Discover our spaces</h2><div class="sch-gallery" tabindex="0" role="region" aria-label="Venue photographs. Scroll to see all images.">
+            @php($galleryHeading = $page->gallery_heading ?: 'Discover our spaces')
+            <section class="sch-content-section"><h2>{{ $galleryHeading }}</h2><div class="sch-gallery" tabindex="0" role="region" aria-label="{{ $galleryHeading }}. Scroll to see all images.">
                 @foreach($page->gallery as $image)<figure><a href="{{ Storage::disk('public')->url($image['path']) }}"><img src="{{ Storage::disk('public')->url($image['path']) }}" alt="{{ $image['alt'] }}" loading="lazy" width="1000" height="800"></a><figcaption>{{ $image['caption'] ?? '' }}</figcaption></figure>@endforeach
             </div></section>
         @endif

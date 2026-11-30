@@ -5,6 +5,7 @@ namespace App\Filament\Resources\StceciliasPages;
 use App\Filament\Resources\StceciliasPages\Pages\CreateStceciliasPage;
 use App\Filament\Resources\StceciliasPages\Pages\EditStceciliasPage;
 use App\Filament\Resources\StceciliasPages\Pages\ManageStceciliasPages;
+use App\Models\StceciliasEvent;
 use App\Models\StceciliasPage;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -46,7 +47,7 @@ class StceciliasPageResource extends Resource
     {
         return $schema->components([
             TextInput::make('title')->required()->maxLength(255),
-            TextInput::make('slug')->required()->maxLength(255)->disabled(fn (?StceciliasPage $record): bool => $record !== null)->regex('~^(?!(?:search|record|browse|advanced|redirect|event|events|iiif|mirador|feedback|licensing|takedown|accessibility|about|home)(?:/|$)|whats-on/)[a-z0-9]+(?:[-/][a-z0-9]+)*$~')->helperText('Use lower-case words separated by hyphens. Existing addresses are fixed to preserve links.')->unique(ignoreRecord: true),
+            TextInput::make('slug')->required()->maxLength(255)->disabled(fn (?StceciliasPage $record): bool => $record !== null)->regex(fn (?StceciliasPage $record): ?string => $record ? null : '~^(?!(?:search|record|browse|advanced|redirect|event|events|iiif|mirador|feedback|licensing|takedown|accessibility|about|home)(?:/|$)|whats-on/)[a-z0-9]+(?:[-/][a-z0-9]+)*$~')->helperText('Use lower-case words separated by hyphens. For a blog post, use an address like blog/my-article. Existing addresses are fixed to preserve links.')->unique(ignoreRecord: true),
             Toggle::make('is_visible')->label('Visible on the website')->default(false),
             Section::make('Main menu')->schema([
                 Toggle::make('show_in_navigation')->label('Include in the main menu')
@@ -59,6 +60,11 @@ class StceciliasPageResource extends Resource
                         ->orderBy('navigation_order')->pluck('title', 'id')->all())
                     ->helperText('Choose a top-level page to show this page in its dropdown. Both pages must be visible and included in the menu. Use Reorder pages to set the menu order.'),
             ])->columnSpanFull(),
+            Select::make('highlighted_event_id')->label('Event highlight')
+                ->options(fn (): array => StceciliasEvent::query()->where('is_visible', true)->orderByDesc('starts_at')->pluck('title', 'id')->all())
+                ->searchable()
+                ->visible(fn (?StceciliasPage $record): bool => $record?->slug === 'home')
+                ->helperText('Choose an event for the homepage. The highlight is hidden when the selection is cleared or the event ends.'),
             Textarea::make('intro')->label('Introduction')->maxLength(2000)->columnSpanFull(),
             RichEditor::make('body')->label('Main content')->resizableImages()->fileAttachments(false)->columnSpanFull(),
             FileUpload::make('image_path')->label('Main image')->image()->disk('public')->directory('stcecilias')->maxSize(5120),
@@ -82,6 +88,8 @@ class StceciliasPageResource extends Resource
                 TextInput::make('audio_url')->label('Audio URL')->maxLength(2048),
                 RichEditor::make('content')->resizableImages()->fileAttachments(false)->columnSpanFull(),
             ])->collapsible()->columnSpanFull(),
+            TextInput::make('gallery_heading')->label('Gallery heading')->maxLength(255)
+                ->helperText('Leave blank to use “Discover our spaces”.'),
             Repeater::make('gallery')->defaultItems(0)->schema([
                 FileUpload::make('path')->label('Image')->image()->disk('public')->directory('stcecilias')->maxSize(5120)->required(),
                 TextInput::make('alt')->required()->maxLength(255),

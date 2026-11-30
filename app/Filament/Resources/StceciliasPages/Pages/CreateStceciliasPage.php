@@ -8,4 +8,13 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateStceciliasPage extends CreateRecord
 {
     protected static string $resource = StceciliasPageResource::class;
+
+    public function mount(): void
+    {
+        parent::mount();
+
+        if (request()->boolean('blog')) {
+            $this->data['slug'] = 'blog/';
+        }
+    }
 }

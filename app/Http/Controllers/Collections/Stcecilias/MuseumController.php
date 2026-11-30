@@ -25,6 +25,8 @@ class MuseumController extends Controller
         return view('stcecilias.museum.page', $this->shared() + [
             'page' => $page,
             'events' => $slug === 'home' ? $this->upcoming()->limit(3)->get() : collect(),
+            'highlightedEvent' => $slug === 'home' && $page->highlighted_event_id
+                ? $this->upcoming()->find($page->highlighted_event_id) : null,
             'blogPosts' => $slug === 'blog' ? StceciliasPage::query()->where('is_visible', true)
                 ->where('slug', 'like', 'blog/%')->orderByDesc('created_at')->orderByDesc('id')->get() : collect(),
         ]);

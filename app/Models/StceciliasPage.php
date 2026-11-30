@@ -11,7 +11,7 @@ class StceciliasPage extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['slug', 'title', 'intro', 'body', 'image_path', 'image_alt', 'seo_title', 'seo_description', 'is_visible', 'sections', 'gallery', 'navigation_order', 'visitor_information', 'show_in_navigation', 'navigation_label', 'navigation_parent_id', 'image_size'];
+    protected $fillable = ['slug', 'title', 'intro', 'body', 'image_path', 'image_alt', 'seo_title', 'seo_description', 'is_visible', 'sections', 'gallery', 'navigation_order', 'visitor_information', 'show_in_navigation', 'navigation_label', 'navigation_parent_id', 'image_size', 'gallery_heading', 'highlighted_event_id'];
 
     protected $attributes = ['is_visible' => false, 'navigation_order' => 0];
 
