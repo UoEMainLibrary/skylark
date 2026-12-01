@@ -16,7 +16,7 @@ class EditStceciliasPage extends EditRecord
      */
     protected function mutateFormDataBeforeFill(array $data): array
     {
-        $data['body'] = StceciliasEditorContent::normalize($data['body'] ?? null);
+        $data['body'] = StceciliasEditorContent::normalize($data['body'] ?? null, withMigratedBlogImages: str_starts_with($this->record->slug, 'blog/'));
         foreach ($data['sections'] ?? [] as $index => $section) {
             $data['sections'][$index]['content'] = StceciliasEditorContent::normalize($section['content'] ?? null);
         }

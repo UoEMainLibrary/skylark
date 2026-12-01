@@ -46,7 +46,7 @@
         </div>
         <div class="mimed-footer-bottom">
             <span>© {{ date('Y') }} The University of Edinburgh</span>
-            <div><a href="https://www.facebook.com/pages/Edinburgh-University-Collection-of-Historic-Musical-Instruments-EUCHMI/144892895544842">Facebook</a><a href="https://twitter.com/MIMEdinburgh">X</a></div>
+            <div><a href="https://www.facebook.com/pages/Edinburgh-University-Collection-of-Historic-Musical-Instruments-EUCHMI/144892895544842">Facebook</a><a href="https://www.instagram.com/stceciliashall/">Instagram</a></div>
         </div>
     </div></footer>
     @if(config('skylight.ga_code'))

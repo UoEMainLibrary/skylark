@@ -856,6 +856,33 @@
 .sch-page-image.sch-image-small img, .sch-page-image.sch-image-medium img { height: auto; width: 100%; object-fit: contain; }
 .sch-rich img { max-width: 100%; height: auto; }
 .sch-rich [data-type="image"] { max-width: 100%; }
+.sch-rich figure {
+    margin: 1.5rem 0;
+}
+
+.sch-blog-image-group {
+    margin: 1.5rem 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5rem;
+}
+
+.sch-rich .sch-blog-image-group > figure {
+    margin: 0;
+}
+
+.sch-rich figure img {
+    display: block;
+    width: 100%;
+}
+
+.sch-rich figcaption {
+    margin-top: .5rem;
+    color: #635d54;
+    font-size: .875rem;
+    text-align: left;
+}
+
 .sch-blog-grid { display: grid; gap: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sch-blog-card { border-top: 2px solid #650100; padding-top: 20px; }
 .sch-blog-card > img { width: 100%; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 24px; }

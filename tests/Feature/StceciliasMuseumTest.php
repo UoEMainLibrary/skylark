@@ -8,7 +8,9 @@ use App\Models\StceciliasEvent;
 use App\Models\StceciliasPage;
 use App\Models\User;
 use Database\Seeders\StceciliasMuseumSeeder;
+use Filament\Actions\Testing\TestAction;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -348,6 +350,76 @@ it('offers a blog post shortcut with the correct slug prefix', function (): void
         ->call('create')->assertHasNoFormErrors();
 
     $this->get('/stcecilias/blog')->assertSee('Instrument of the month');
+});
+
+it('uploads an image through the blog image block action', function (): void {
+    Storage::fake('public');
+    $user = User::factory()->create();
+    config(['filament.admin_emails' => [$user->email]]);
+
+    $article = Livewire::actingAs($user)->test(CreateStceciliasPage::class);
+    $action = TestAction::make('customBlock')->schemaComponent('body', 'form')->arguments([
+        'id' => 'blog-image',
+        'mode' => 'insert',
+        'editorSelection' => ['type' => 'text', 'anchor' => 1, 'head' => 1],
+    ]);
+
+    $article->mountAction($action)->assertActionMounted($action);
+    $imageKey = array_key_first($article->get('mountedActions.0.data.images'));
+    $imageState = "mountedActions.0.data.images.{$imageKey}";
+
+    $article->set("{$imageState}.alt", 'A viola')
+        ->set("{$imageState}.caption", 'A museum instrument')
+        ->upload("{$imageState}.path.image", [UploadedFile::fake()->image('viola.jpg')])
+        ->callMountedAction()
+        ->assertHasNoActionErrors()
+        ->assertDispatched('run-rich-editor-commands');
+
+    expect(Storage::disk('public')->files('stcecilias/blog'))->toHaveCount(1);
+});
+
+it('saves captioned blog image blocks between paragraphs and escapes their text', function (): void {
+    Storage::fake('public')->put('stcecilias/blog/viola.jpg', 'image');
+    $user = User::factory()->create();
+    config(['filament.admin_emails' => [$user->email]]);
+
+    $images = [['path' => 'stcecilias/blog/viola.jpg', 'alt' => 'A viola', 'caption' => 'A <rare> viola']];
+    $block = '<div data-type="customBlock" data-id="blog-image" data-config="'.e(json_encode(['images' => $images])).'"></div>';
+
+    Livewire::actingAs($user)->test(CreateStceciliasPage::class)
+        ->assertSee('Use Blocks in the toolbar')
+        ->fillForm([
+            'title' => 'Viola story',
+            'slug' => 'blog/viola-story',
+            'is_visible' => true,
+            'body' => '<p>Text before the image.</p>'.$block.'<p>Text after the image.</p>',
+        ])
+        ->call('create')->assertHasNoFormErrors();
+
+    $this->get('/stcecilias/blog/viola-story')->assertSuccessful()
+        ->assertSeeInOrder(['Text before the image.', '<figure>', 'alt="A viola"', '<figcaption>A &lt;rare&gt; viola</figcaption>', '</figure>', 'Text after the image.'], false);
+});
+
+it('keeps migrated pairs and their captions together when viewing and saving an article', function (): void {
+    Storage::fake('public');
+    $post = StceciliasPage::factory()->create([
+        'slug' => 'blog/cant-stop-the-music',
+        'is_visible' => true,
+        'body' => '<figure><figure><img src="/storage/stcecilias/migration/kora.jpg"><figcaption>Playing the kora</figcaption></figure>'
+            .'<figure><img src="/storage/stcecilias/migration/viola.jpg"><figcaption>Playing the viola</figcaption></figure></figure>',
+    ]);
+    $url = '/stcecilias/blog/cant-stop-the-music';
+    $expected = ['sch-blog-image-group', '<figure>', 'kora.jpg', '<figcaption>Playing the kora</figcaption>', '</figure>', '<figure>', 'viola.jpg', '<figcaption>Playing the viola</figcaption>'];
+
+    $this->get($url)->assertSuccessful()->assertSeeInOrder($expected, false);
+
+    $user = User::factory()->create();
+    config(['filament.admin_emails' => [$user->email]]);
+    Livewire::actingAs($user)->test(EditStceciliasPage::class, ['record' => $post->id])
+        ->call('save')->assertHasNoFormErrors();
+
+    $this->get($url)->assertSuccessful()->assertSeeInOrder($expected, false);
+    expect($post->fresh()->blogCardImageUrl())->toBe('/storage/stcecilias/migration/kora.jpg');
 });
 
 it('applies the page reorder control to the public menu', function (): void {

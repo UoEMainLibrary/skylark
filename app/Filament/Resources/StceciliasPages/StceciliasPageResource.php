@@ -66,7 +66,10 @@ class StceciliasPageResource extends Resource
                 ->visible(fn (?StceciliasPage $record): bool => $record?->slug === 'home')
                 ->helperText('Choose an event for the homepage. The highlight is hidden when the selection is cleared or the event ends.'),
             Textarea::make('intro')->label('Introduction')->maxLength(2000)->columnSpanFull(),
-            RichEditor::make('body')->label('Main content')->resizableImages()->fileAttachments(false)->columnSpanFull(),
+            RichEditor::make('body')->label('Main content')->resizableImages()->fileAttachments(false)
+                ->customBlocks([BlogImageBlock::class])
+                ->helperText('Use Blocks in the toolbar to insert an image with a caption.')
+                ->columnSpanFull(),
             FileUpload::make('image_path')->label('Main image')->image()->disk('public')->directory('stcecilias')->maxSize(5120),
             Select::make('image_size')->label('Main image size')->options(['small' => 'Small', 'medium' => 'Medium', 'full' => 'Full content width'])->default('full')->required(),
             TextInput::make('image_alt')->label('Image description (alt text)')->maxLength(255)->requiredWith('image_path'),

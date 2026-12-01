@@ -33,7 +33,7 @@
                 @endforelse
             </div>
         @endif
-        @if($page->body && $page->slug !== 'blog')<div class="sch-rich">{!! \Filament\Forms\Components\RichEditor\RichContentRenderer::make($page->body)->toHtml() !!}</div>@endif
+        @if($page->body && $page->slug !== 'blog')<div class="sch-rich">{!! $page->renderedBody() !!}</div>@endif
         @if($page->slug !== 'home' && $page->imageUrl())<figure class="sch-page-image sch-image-{{ $page->image_size }}"><img src="{{ $page->imageUrl() }}" alt="{{ $page->image_alt }}" width="1536" height="1229"><figcaption>{{ $page->image_alt }}</figcaption></figure>@endif
         @if($page->slug === 'planning-your-visit' && $visitorInformation)
             <section class="sch-visitor-overview"><p class="sch-eyebrow">Your visit at a glance</p><h2>{{ $visitorInformation['admission'] ?? '' }}</h2><p>{{ $visitorInformation['opening_hours'] ?? '' }}<br>{{ $visitorInformation['last_entry'] ?? '' }} · {{ $visitorInformation['closed_days'] ?? '' }}</p><p>{{ $visitorInformation['address'] ?? '' }}</p></section>

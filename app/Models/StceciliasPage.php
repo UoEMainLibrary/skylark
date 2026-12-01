@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Filament\Resources\StceciliasPages\BlogImageBlock;
+use App\Support\StceciliasEditorContent;
+use Filament\Forms\Components\RichEditor\RichContentRenderer;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
@@ -38,6 +41,17 @@ class StceciliasPage extends Model
         });
     }
 
+    public function renderedBody(): string
+    {
+        $body = $this->body;
+
+        if (str_starts_with($this->slug, 'blog/') && str_contains($body ?? '', '<figure')) {
+            $body = StceciliasEditorContent::normalize($body, withMigratedBlogImages: true);
+        }
+
+        return RichContentRenderer::make($body)->customBlocks([BlogImageBlock::class])->toHtml();
+    }
+
     public function blogCardImageUrl(): ?string
     {
         if ($this->image_path) {
@@ -45,6 +59,10 @@ class StceciliasPage extends Model
         }
 
         preg_match('~<img[^>]+src=["\'](/storage/stcecilias/[^"\']+)["\']~i', $this->body ?? '', $matches);
+
+        if ($matches === [] && str_contains($this->body ?? '', 'data-type="customBlock"')) {
+            preg_match('~<img[^>]+src="[^"]*?(/storage/stcecilias/[^"]+)"~i', $this->renderedBody(), $matches);
+        }
 
         return $matches[1] ?? null;
     }
