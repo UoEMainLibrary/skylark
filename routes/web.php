@@ -253,6 +253,11 @@ CollectionRouteRegistrar::registerDspacePrefixedCollection([
     'mirador_view' => 'cockburn.mirador',
     'iiif' => [MimedController::class, 'iiif'],
     'feedback' => true,
+    'extra_routes' => function () {
+        Route::get('/browse/{facet}', [BrowseController::class, 'show'])
+            ->where('facet', '[A-Za-z]+')
+            ->name('browse');
+    },
 ]);
 
 CollectionRouteRegistrar::registerDspacePrefixedCollection([
