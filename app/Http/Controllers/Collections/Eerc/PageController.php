@@ -60,10 +60,10 @@ class PageController extends Controller
             ? $repository->getCollectionTree()
             : ['children' => []];
 
-        // Match the legacy site, which only displays the first 5 top-level
+        // Match the legacy site, which only displays the first 7 top-level
         // branches.
         if (! empty($tree['children'])) {
-            $tree['children'] = array_slice($tree['children'], 0, 5);
+            $tree['children'] = array_slice($tree['children'], 0, 7);
         }
 
         $subjectFacet = ['terms' => []];

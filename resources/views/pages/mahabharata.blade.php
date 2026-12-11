@@ -16,6 +16,6 @@
     </div>
 </div>
 <div class="container">
-    <iframe src="https://librarylabs.ed.ac.uk/iiif/uv/?manifest=https://librarylabs.ed.ac.uk/iiif/manifest/mahabharataFinal.json" width="100%" height="800" allowfullscreen="true"></iframe>
+    <iframe src="https://librarylabs.ed.ac.uk/iiif/uv/?manifest=https://n2t.net/ark:83794/e5de707cefe748089ea85eff6ccac34b/manifest" width="100%" height="800" allowfullscreen="true"></iframe>
 </div>
 @endsection
