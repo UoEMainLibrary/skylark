@@ -61,7 +61,7 @@ class ImportStceciliasContent extends Command
             }
 
             foreach ($bundle['events'] as $event) {
-                StceciliasEvent::query()->firstOrCreate(['slug' => $event['slug']], $event);
+                StceciliasEvent::withTrashed()->firstOrCreate(['slug' => $event['slug']], $event);
                 StceciliasEvent::query()->where('slug', $event['slug'])->whereNull('body')
                     ->update(['body' => filled($event['body']) ? $event['body'] : '']);
             }

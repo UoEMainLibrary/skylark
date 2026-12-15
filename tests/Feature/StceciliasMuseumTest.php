@@ -93,6 +93,19 @@ it('updates the original homepage and event defaults on reseed', function (): vo
     expect(StceciliasEvent::where('slug', 'volunteer-led-tour-7')->value('price'))->toBe('Free / donations appreciated');
 });
 
+it('shows the University logo and Heritage Collections link in the museum header', function (): void {
+    StceciliasPage::factory()->create(['slug' => 'home']);
+
+    $this->get('/stcecilias')->assertSuccessful()->assertSeeInOrder([
+        '<div class="sch-university">',
+        'href="https://library.ed.ac.uk/heritage-collections">Heritage Collections',
+        'href="https://www.ed.ac.uk/"><img',
+        'collections/mimed/images/university-logo.png',
+        'alt="The University of Edinburgh"',
+        '<header class="sch-header">',
+    ], false);
+});
+
 it('requires authentication for the museum editors', function (): void {
     $this->get('/admin/stcecilias-pages')->assertRedirect();
     $this->get('/admin/stcecilias-events')->assertRedirect();
@@ -225,6 +238,29 @@ it('rejects staging imports addressed to the production site before reading the 
         ->assertFailed();
 
     expect(StceciliasPage::count())->toBe(0)->and(StceciliasEvent::count())->toBe(0);
+});
+
+it('leaves deleted events deleted when the WordPress snapshot is imported again', function (): void {
+    config(['app.url' => 'https://test.collections.ed.ac.uk']);
+    StceciliasPage::factory()->create(['slug' => 'planning-your-visit']);
+    StceciliasPage::factory()->create(['slug' => 'venue-hire']);
+    $event = StceciliasEvent::factory()->create(['body' => null]);
+    $event->delete();
+
+    $bundle = Storage::fake('local');
+    $bundle->put('content.json', json_encode([
+        'media' => [],
+        'pages' => [],
+        'events' => [['slug' => $event->slug, 'body' => 'Original event copy']],
+        'existing_media' => [],
+        'visitor_guide' => '',
+    ], JSON_THROW_ON_ERROR));
+
+    $this->artisan('app:import-stcecilias-content', ['directory' => $bundle->path(''), '--staging' => true])
+        ->assertSuccessful();
+
+    $this->assertSoftDeleted($event);
+    expect($event->fresh()->body)->toBeNull();
 });
 
 it('renders menu children only beneath a published parent and preserves ordinary page access', function (): void {

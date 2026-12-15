@@ -67,11 +67,22 @@
     background:#650100;
     color:white;
     display:flex;
-    justify-content:space-between;
+    align-items:center;
+    justify-content:flex-end;
     gap:20px;
     padding:9px var(--sch-gutter);
     font-size:0.875rem;
     letter-spacing:.025em;
+}
+
+.sch-university img {
+    width:clamp(100px, 25vw, 150px);
+    height:auto;
+    filter:brightness(0) invert(1);
+}
+
+.sch-university a:focus-visible {
+    outline-color:white;
 }
 
 .sch-header {

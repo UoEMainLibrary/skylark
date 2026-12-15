@@ -313,7 +313,7 @@ JSON, true, flags: JSON_THROW_ON_ERROR);
                 $event['image_path'] = 'stcecilias/'.$images[$event['slug']].'.jpg';
                 $event['image_alt'] = $event['title'];
             }
-            $record = StceciliasEvent::query()->firstOrCreate(['slug' => $event['slug']], $event);
+            $record = StceciliasEvent::withTrashed()->firstOrCreate(['slug' => $event['slug']], $event);
             if ($event['price'] === 'Free / donations appreciated' && $record->price === 'Free / Donations appreciated') {
                 StceciliasEvent::query()->where('slug', $event['slug'])
                     ->where('price', 'Free / Donations appreciated')
