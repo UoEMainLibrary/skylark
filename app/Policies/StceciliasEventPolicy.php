@@ -44,7 +44,7 @@ class StceciliasEventPolicy
      */
     public function delete(User $user, StceciliasEvent $stceciliasEvent): bool
     {
-        return $user->isCmsAdministrator();
+        return $user->isCmsAdministrator() || $user->isStceciliasEditor();
     }
 
     /**

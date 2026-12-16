@@ -3,6 +3,7 @@
 use App\Filament\Resources\CmsPages\Resp\Pages\EditRespCmsPage;
 use App\Filament\Resources\StceciliasEvents\Pages\CreateStceciliasEvent;
 use App\Filament\Resources\StceciliasEvents\Pages\EditStceciliasEvent;
+use App\Filament\Resources\StceciliasEvents\Pages\ManageStceciliasEvents;
 use App\Filament\Resources\StceciliasPages\Pages\CreateStceciliasPage;
 use App\Filament\Resources\StceciliasPages\Pages\EditStceciliasPage;
 use App\Filament\Resources\StceciliasPages\Pages\ManageStceciliasPages;
@@ -11,6 +12,7 @@ use App\Models\StceciliasEvent;
 use App\Models\StceciliasPage;
 use App\Models\User;
 use Database\Seeders\CmsPagesSeeder;
+use Database\Seeders\StceciliasMuseumSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
@@ -197,6 +199,28 @@ it('allows museum editors to delete a page through its edit screen', function ()
         ->callAction('delete');
 
     $this->assertModelMissing($page);
+});
+
+it('lets a museum editor delete an event without reseeding bringing it back', function (): void {
+    config(['stcecilias.museum_enabled' => true]);
+    $this->seed(StceciliasMuseumSeeder::class);
+    $this->actingAs(User::factory()->stceciliasEditor()->create());
+
+    $event = StceciliasEvent::where('slug', 'volunteer-led-tour-7')->firstOrFail();
+    $publicPath = '/stcecilias/event/'.$event->slug;
+    $this->get($publicPath)->assertSuccessful();
+
+    Livewire::test(EditStceciliasEvent::class, ['record' => $event->id])
+        ->assertActionVisible('delete')
+        ->callAction('delete')
+        ->assertNotified()
+        ->assertRedirect();
+
+    $this->seed(StceciliasMuseumSeeder::class);
+
+    $this->assertSoftDeleted($event);
+    $this->get($publicPath)->assertNotFound();
+    Livewire::test(ManageStceciliasEvents::class)->assertCanNotSeeTableRecords([$event]);
 });
 
 it('loads imported past event HTML as editable paragraphs and saves description changes', function (): void {

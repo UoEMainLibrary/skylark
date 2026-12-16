@@ -4,6 +4,7 @@ namespace App\Filament\Resources\StceciliasEvents\Pages;
 
 use App\Filament\Resources\StceciliasEvents\StceciliasEventResource;
 use App\Support\StceciliasEditorContent;
+use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
 class EditStceciliasEvent extends EditRecord
@@ -22,6 +23,6 @@ class EditStceciliasEvent extends EditRecord
 
     protected function getHeaderActions(): array
     {
-        return [];
+        return [DeleteAction::make()];
     }
 }

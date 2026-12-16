@@ -13,7 +13,10 @@
 </head>
 <body class="sch-site">
 <a class="sch-skip" href="#main">Skip to main content</a>
-<div class="sch-university"><span>The University of Edinburgh</span><a href="{{ url('/') }}">Library &amp; University Collections ↗</a></div>
+<div class="sch-university">
+    <a href="https://library.ed.ac.uk/heritage-collections">Heritage Collections <span aria-hidden="true">↗</span></a>
+    <a href="https://www.ed.ac.uk/"><img src="{{ asset('collections/mimed/images/university-logo.png') }}" alt="The University of Edinburgh" width="831" height="199"></a>
+</div>
 <header class="sch-header">
     <a class="sch-wordmark" href="{{ route('stcecilias.home') }}" aria-label="St Cecilia’s Hall home"><img src="{{ asset('collections/stcecilia/images/official-logo-black.png') }}" alt="St Cecilia’s Hall — Concert Room &amp; Music Museum" width="827" height="199"></a>
     <details class="sch-mobile-menu">
