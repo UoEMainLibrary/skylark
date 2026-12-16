@@ -229,6 +229,7 @@ it('renders the legacy record page structure verbatim', function (): void {
                     'dccoveragetemporalen' => ['1793'],
                     'dccoveragetemporalperioden' => ['18th century', '1790s'],
                     'dcidentifieren' => ['4319'],
+                    'dcidentifiermanifest' => ['https://id.collections.ed.ac.uk/ark:/49693/96077/manifest'],
                     'dcrelationispartofen' => ['MIMEd', 'Raymond Russell Collection'],
                     'dccoveragespatialen' => ['London', 'Europe', 'England', 'United Kingdom'],
                     'dccoveragespatialcityen' => ['London'],
@@ -290,10 +291,11 @@ it('renders the legacy record page structure verbatim', function (): void {
         ->toContain('Classification')
         // Header text combining Title | Maker | Date Made
         ->toContain('Single-manual harpsichord | John Broadwood | 1793')
-        // IIIF / UV / Mirador / LUNA / CC-BY badge row
+        // IIIF / UV / Mirador / Edinburgh Digital Collections / CC-BY badge row
         ->toContain('class="uvlogo"')
         ->toContain('class="miradorlogo"')
-        ->toContain('class="lunalogo"')
+        ->toContain('class="edclogo"')
+        ->toContain('href="https://id.collections.ed.ac.uk/ark:/49693/96077"')
         ->toContain('class="iiiflogo"')
         ->toContain('class="ccbylogo"');
 });
@@ -411,7 +413,7 @@ it('renders the search.error view (not a 500) when Solr fails', function (): voi
     ]);
 
     $this->get('/stcecilias/search/*:*')
-        ->assertSuccessful()
+        ->assertServiceUnavailable()
         ->assertSee('Search Error')
         ->assertSee('There was a problem performing your search', false);
 });

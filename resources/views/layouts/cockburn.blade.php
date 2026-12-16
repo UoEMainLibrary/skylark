@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="{{ asset('assets/fancybox/source/helpers/jquery.fancybox-thumbs.css')}}?v=1.0.7" type="text/css" media="screen" />
     <link rel="stylesheet" href="{{ asset('assets/flowplayer-7.0.4/skin/skin.css')}}">
     <link rel="stylesheet" href="{{ asset('assets/font-awesome/css/font-awesome.min.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets/bootstrap/css/bootstrap.min.css')}}" type="text/css" media="screen" />
 
     <!-- Uncomment if you are specifically targeting less enabled mobile browsers
     <link rel="stylesheet" media="handheld" href="css/handheld.css?v=2">  -->

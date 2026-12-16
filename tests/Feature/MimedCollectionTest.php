@@ -131,6 +131,8 @@ it('serves the supporting pages in the catalogue design', function (string $page
     $this->get('/mimed/'.$page)->assertSuccessful()
         ->assertSee('class="mimed-catalogue"', false)
         ->assertSee('aria-label="Collection information"', false)
+        ->assertSee('href="https://www.instagram.com/stceciliashall/">Instagram</a>', false)
+        ->assertDontSee('twitter.com/MIMEdinburgh')
         ->assertDontSee('collections/mimed/css/style.css');
 })->with(['about', 'iiif', 'feedback', 'licensing', 'takedown']);
 
