@@ -2,17 +2,17 @@
 @section('content')
 @if($page->slug === 'home')
 <section class="sch-hero">
-    <div class="sch-hero-copy"><p class="sch-eyebrow">Edinburgh · Since 1763</p><h1>{{ $page->title }}</h1><p class="sch-lead">{{ $page->intro }}</p><a class="sch-button" href="{{ route('stcecilias.museum.page', ['slug' => 'planning-your-visit']) }}">Plan your visit <span aria-hidden="true">↗</span></a><a class="sch-hero-events-link" href="#whats-on">See what’s on <span aria-hidden="true">↓</span></a>
-        @if($highlightedEvent)<a class="sch-next-event" href="{{ route('stcecilias.museum.event', ['slug' => $highlightedEvent->slug]) }}"><span>Event Highlight · {{ $highlightedEvent->starts_at->timezone('Europe/London')->format('d M') }}</span>{{ $highlightedEvent->title }} <span aria-hidden="true">→</span></a>@endif
+    <div class="sch-hero-copy"><p class="sch-eyebrow">Edinburgh · Since 1763</p><h1>{{ $page->title }}</h1><p class="sch-lead">{{ $page->intro }}</p><a class="sch-button" href="{{ $collectionUrl('planning-your-visit') }}">Plan your visit <span aria-hidden="true">↗</span></a><a class="sch-hero-events-link" href="#whats-on">See what’s on <span aria-hidden="true">↓</span></a>
+        @if($highlightedEvent)<a class="sch-next-event" href="{{ $collectionUrl('event/'.$highlightedEvent->slug) }}"><span>Event Highlight · {{ $highlightedEvent->starts_at->timezone('Europe/London')->format('d M') }}</span>{{ $highlightedEvent->title }} <span aria-hidden="true">→</span></a>@endif
     </div>
     @if($page->imageUrl())<figure><img src="{{ $page->imageUrl() }}" alt="{{ $page->image_alt }}" fetchpriority="high" width="2000" height="1600"><figcaption>St Cecilia’s Hall · The University of Edinburgh</figcaption></figure>@endif
 </section>
 
 @else
-<section class="sch-page-heading"><p class="sch-eyebrow"><a href="{{ route('stcecilias.home') }}">St Cecilia’s Hall</a> / {{ $page->title }}</p><h1>{{ $page->title }}</h1><p class="sch-lead">{{ $page->intro }}</p></section>
+<section class="sch-page-heading"><p class="sch-eyebrow"><a href="{{ $collectionUrl() }}">St Cecilia’s Hall</a> / {{ $page->title }}</p><h1>{{ $page->title }}</h1><p class="sch-lead">{{ $page->intro }}</p></section>
 @endif
 @if($page->slug === 'home')
-<section class="sch-events-section sch-home-events" id="whats-on"><div class="sch-section-title"><div><p class="sch-eyebrow">Experience St Cecilia’s</p><h2>What’s on</h2></div><a href="{{ route('stcecilias.museum.events') }}">See all events <span aria-hidden="true">→</span></a></div>@include('stcecilias.museum.event-cards')</section>
+<section class="sch-events-section sch-home-events" id="whats-on"><div class="sch-section-title"><div><p class="sch-eyebrow">Experience St Cecilia’s</p><h2>What’s on</h2></div><a href="{{ $collectionUrl('whats-on') }}">See all events <span aria-hidden="true">→</span></a></div>@include('stcecilias.museum.event-cards')</section>
 @endif
 <div class="sch-content-shell">
     @if($page->slug !== 'home' && count($page->sections ?? []))
@@ -26,7 +26,7 @@
                         @if($post->blogCardImageUrl())<img src="{{ $post->blogCardImageUrl() }}" alt="{{ $post->image_alt ?: $post->title }}" loading="lazy">@endif
                         <h2>{{ $post->title }}</h2>
                         <p>{{ $post->intro ?: Illuminate\Support\Str::limit(Illuminate\Support\Str::squish(html_entity_decode(strip_tags(str_replace('</p>', ' ', $post->body ?? '')))), 240) }}</p>
-                        <a class="sch-button" href="{{ route('stcecilias.museum.page', ['slug' => $post->slug]) }}">Read more <span class="sr-only">about {{ $post->title }}</span> →</a>
+                        <a class="sch-button" href="{{ $collectionUrl($post->slug) }}">Read more <span class="sr-only">about {{ $post->title }}</span> →</a>
                     </article>
                 @empty
                     <p>There are no blog posts to show at the moment.</p>

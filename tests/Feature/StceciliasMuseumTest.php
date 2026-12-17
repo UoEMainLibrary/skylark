@@ -35,9 +35,25 @@ it('renders the four populated milestone pages without a catalogue request', fun
 ]);
 
 it('links collection exploration to the location query on MIMEd', function (): void {
+    $this->withoutVite();
+    config(['app.url' => 'https://test.collections.ed.ac.uk']);
     StceciliasPage::factory()->create(['slug' => 'home']);
-    $url = route('mimed.search.index', ['query' => config('stcecilias.collection_query')]);
+    $url = rtrim((string) config('app.url'), '/')
+        .route('mimed.search.index', ['query' => config('stcecilias.collection_query')], false);
+
     $this->get('/stcecilias')->assertSuccessful()->assertSee(e($url), false)->assertDontSee('Refine Results');
+});
+
+it('uses root-relative museum links on the dedicated St Cecilia host', function (): void {
+    $this->withoutVite();
+    config(['collections.domains' => ['test.stcecilias.ed.ac.uk' => 'stcecilias']]);
+    StceciliasPage::factory()->create(['slug' => 'home']);
+    StceciliasPage::factory()->create(['slug' => 'planning-your-visit']);
+
+    $this->get('http://test.stcecilias.ed.ac.uk/stcecilias')
+        ->assertSuccessful()
+        ->assertSee('href="http://test.stcecilias.ed.ac.uk/planning-your-visit"', false)
+        ->assertDontSee('href="http://test.stcecilias.ed.ac.uk/stcecilias/planning-your-visit"', false);
 });
 
 it('hides unpublished pages and hides preview routes when the switch is off', function (): void {
