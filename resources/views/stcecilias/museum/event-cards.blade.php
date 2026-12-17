@@ -3,7 +3,7 @@
 <article class="sch-event">
     @if($event->imageUrl())<img class="sch-event-image" src="{{ $event->imageUrl() }}" alt="{{ $event->image_alt }}" loading="lazy" width="1024" height="576">@else<div class="sch-event-art" aria-hidden="true"><span>St Cecilia’s Hall</span><strong>{{ $event->category ?: 'Event' }}</strong></div>@endif
     <div class="sch-event-meta"><span>{{ $event->category ?: 'Event' }}</span><span>{{ $event->price }}</span></div>
-    @unless($detail ?? false)<h2><a href="{{ route('stcecilias.museum.event', ['slug' => $event->slug]) }}">{{ $event->title }}</a></h2>@endunless
+    @unless($detail ?? false)<h2><a href="{{ $collectionUrl('event/'.$event->slug) }}">{{ $event->title }}</a></h2>@endunless
     <p class="sch-event-date"><time datetime="{{ $event->starts_at->toIso8601String() }}">{{ $event->starts_at->timezone('Europe/London')->format('d F Y · H:i') }}</time>@if($event->ends_at) – <time datetime="{{ $event->ends_at->toIso8601String() }}">{{ $event->ends_at->timezone('Europe/London')->format($event->ends_at->isSameDay($event->starts_at) ? 'H:i' : 'd F Y · H:i') }}</time>@endif</p>
     <p>{{ $event->intro }}</p>
     @if($event->body)<details @if($detail ?? false) open @endif><summary>Event information</summary><div class="sch-rich">{!! \Filament\Forms\Components\RichEditor\RichContentRenderer::make($event->body)->toHtml() !!}</div></details>@endif

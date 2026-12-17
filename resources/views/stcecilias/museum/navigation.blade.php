@@ -2,7 +2,7 @@
     @foreach($navigation->whereNull('navigation_parent_id') as $item)
         @if($item->slug !== 'home')
             @php
-                $itemUrl = $item->slug === 'whats-on' ? route('stcecilias.museum.events') : route('stcecilias.museum.page', ['slug' => $item->slug]);
+                $itemUrl = $collectionUrl($item->slug === 'whats-on' ? 'whats-on' : $item->slug);
                 $children = $navigation->where('navigation_parent_id', $item->id);
             @endphp
             <div class="sch-nav-item">
@@ -12,7 +12,7 @@
                         <summary aria-label="More in {{ $item->navigation_label ?: $item->title }}"><span aria-hidden="true">⌄</span></summary>
                         <ul>
                             @foreach($children as $child)
-                                <li><a href="{{ route('stcecilias.museum.page', ['slug' => $child->slug]) }}" @if($page->slug === $child->slug) aria-current="page" @endif>{{ $child->navigation_label ?: $child->title }}</a></li>
+                                <li><a href="{{ $collectionUrl($child->slug) }}" @if($page->slug === $child->slug) aria-current="page" @endif>{{ $child->navigation_label ?: $child->title }}</a></li>
                             @endforeach
                         </ul>
                     </details>
