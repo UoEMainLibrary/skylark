@@ -103,7 +103,7 @@ statement for the <a href="https://pointsofarrival.is.ed.ac.uk/">Points of Arriv
 <p>Website accessibility statement inline with Public Sector Body (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018</p>
 <p>
 
-{{-- change URL --}}
+
 </p>
 <p>This accessibility statement applies to:</p>
 <p><a href="https://pointsofarrival.is.ed.ac.uk/">https://pointsofarrival.is.ed.ac.uk/</a>
@@ -112,14 +112,11 @@ statement for the <a href="https://pointsofarrival.is.ed.ac.uk/">Points of Arriv
 <p>
 </p>
 
-{{--The site may not be in full control. If it isn't, the below is likely incorrect and will need to be edited--}}
 
 <p>This website is run by Library and University Collections, Information Services Group at the University of Edinburgh. We want as many people as possible to be
 able to use this application. For example, that means you should be
 able to:</p>
 <p>
-
-{{--This sections varies. Check the items listed below match with the approved Statement - add/delete items as necessary --}}
 
 </p>
 <ul>
@@ -181,8 +178,6 @@ on SensusAccess</a></p>
 
 </p>
 
-{{--This section varies according to the site. Edit as appropriate--}}
-
 <ul>
 <li>Some images do not have alternative text</li>
 <li>Videos do not provide a corresponding transcript alongside their captions</li>
@@ -210,9 +205,6 @@ you need information on this website in a different format, including
 accessible PDF, large print, audio recording or braille:
 </p>
 
-{{--You may need to change the contact details if the site is not within the control of L&UC--}}
-
-
 <ul>
 	<li>Email: <a href="mailto:Information.systems@ed.ac.uk">Information.systems@ed.ac.uk</a></li>
 	<li>Telephone: +44 (0)131 651 5151</li>
@@ -233,8 +225,6 @@ meeting accessibility requirements, please contact:&nbsp;
 
 
 </p>
-
-{{--You may need to change the contact details if the site is not within the control of L&UC--}}
 
 <ul>
 	<li>Email: <a href="mailto:Information.systems@ed.ac.uk">Information.systems@ed.ac.uk</a></li>
@@ -336,9 +326,6 @@ following items to not comply with the WCAG 2.2 AA success criteria:</p>
 </p>
 
 
-{{--Add sections which apply to this statement--}}
-{{--Maintain the formatting of the items, as shown below in the examples below--}}
-
 
     <ul><li>Not all images have meaningful alternative text<p></li></ul>
 	<p><a href="https://www.w3.org/TR/WCAG22/#non-text-content">1.1.1 – Non-text Content</a></p>
@@ -392,15 +379,12 @@ accessibility') on how we are improving our site accessibility.
 </p>
 <p>
 
-{{--The site may not be in full control. If it isn't, the below is likely incorrect--}}
-{{--Add DATE_FOR_IMPROVEMENTS = Date Statement was approved + 11 months--}}
 </p>
 <p>We
 are working towards solving these problems and expect significant
 improvements by September 2027. The site is fully within our control.</p>
 <p>
 
-{{--The statement may make claims of disproportionate burden, double-check that it matches below--}}
 
 </p>
 <h3>Disproportionate burden</h3>
@@ -409,8 +393,6 @@ We
 are not currently claiming that any accessibility problems would be a
 disproportionate burden to fix.</p>
 <p>
-
-{{--The statement may make claims of not within scope of regulations, double-check that it matches below--}}
 
 </p>
 <h3>Content that’s not within the scope of the accessibility regulations</h3>
@@ -427,8 +409,6 @@ this time we believe no content is outwith the scope of the accessibility regula
 
 </p>
 
-{{--The site may not be in full control. If it isn't, the below is likely incorrect--}}
-{{--Add DATE_FOR_IMPROVEMENTS = Date Statement was approved + 11 months--}}
 
 <p>We
 will continue to address and make significant improvements to the
@@ -446,11 +426,6 @@ accessibility and retest the accessibility of this website.</p>
 
 </p>
 <p>
-
-{{--Add the required dates to this section--}}
-{{--FIRST_STATEMENT_DATE = the date of the FIRST version of this statement--}}
-{{--LAST_REVIEW_DATE = the date this version of the statement was approved by Viki's team --}}
-{{--TESTING_DATE = the date this version of the statement was tested.  If it was tested over multiple days then use the last day--}}
 
 </p>
 <h2>Preparation of this accessibility statement</h2>
@@ -487,8 +462,6 @@ reasons of breadth and variety.</p>
 <p>We
 ran automated testing using <a href="https://www.deque.com/axe/devtools/chrome-browser-extension/">AXE Devtools</a> and
 then manual testing that included:</p>
-
-{{--Check the items on the list below match with the approved statement - add/delete as appropriate--}}
 
 <ul>
 	<li>Spell
@@ -530,13 +503,10 @@ then manual testing that included:</p>
 	</li>
 </ul>
 
-{{--Delete the entire Change Log section if this is the first manual test - i.e. no fixes have been implemented--}}
-{{--The fixes should be grouped by date.  They should contain a description of the fix and the WCAG element referred to - see example below. Entries should follow the same format as below--}}
-
-<h2>Change Log</h2>
+<h2>Change Log</h2
 <p>
 Since our initial report, we have undertaken more extensive manual testing with assistive software to get a better understanding of the accessibility issues on this website. This section will receive updates as and when accessibility improvements are made to the website.</p>
-<h3>DATE OF FIX(ES)</h3>
+<h3>February 2026</h3>
 <p>
 </p>
     <ul>
