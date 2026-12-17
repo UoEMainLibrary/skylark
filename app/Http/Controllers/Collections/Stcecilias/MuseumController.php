@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Collections\Stcecilias;
 use App\Http\Controllers\Controller;
 use App\Models\StceciliasEvent;
 use App\Models\StceciliasPage;
+use App\Support\CollectionUrl;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -19,7 +20,7 @@ class MuseumController extends Controller
             $destination = config('stcecilias.legacy_redirects.'.$slug);
             abort_unless($destination, 404);
 
-            return redirect(url('/stcecilias/'.$destination), 301);
+            return redirect(CollectionUrl::url($destination), 301);
         }
 
         return view('stcecilias.museum.page', $this->shared() + [
@@ -52,7 +53,7 @@ class MuseumController extends Controller
             $destination = $path;
         }
 
-        return redirect(rtrim(config('app.url'), '/').'/stcecilias'.($destination !== '' ? '/'.$destination : ''), 301);
+        return redirect(CollectionUrl::url($destination), 301);
     }
 
     public function events(): View
@@ -114,6 +115,7 @@ class MuseumController extends Controller
                 });
             })->orderBy('navigation_order')->orderBy('id')->get(['id', 'slug', 'title', 'navigation_label', 'navigation_parent_id']),
             'footerPages' => StceciliasPage::query()->where('is_visible', true)->whereIn('slug', ['contact-us', 'tours', 'learning', 'blog'])->orderBy('title')->get(['slug', 'title']),
-            'collectionSearchUrl' => route('mimed.search.index', ['query' => config('stcecilias.collection_query')])];
+            'collectionSearchUrl' => rtrim((string) config('app.url'), '/')
+                .route('mimed.search.index', ['query' => config('stcecilias.collection_query')], false)];
     }
 }
