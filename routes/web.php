@@ -36,9 +36,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // These routes take effect when the retired WordPress host is directed to Skylark.
-Route::domain('www.stcecilias.ed.ac.uk')->group(function (): void {
-    Route::get('/{path?}', [MuseumController::class, 'legacy'])->where('path', '.*')->name('stcecilias.legacy');
-});
+//Route::domain('www.stcecilias.ed.ac.uk')->group(function (): void {
+//   Route::get('/{path?}', [MuseumController::class, 'legacy'])->where('path', '.*')->name('stcecilias.legacy');
+//});
 
 /*
  * Dedicated collection hostnames register domain groups before the root route.
@@ -383,6 +383,10 @@ CollectionRouteRegistrar::registerDspacePrefixedCollection([
 CollectionRouteRegistrar::registerDspacePrefixedCollection([
     'prefix' => 'stcecilias',
     'route_name' => 'stcecilias',
+    'domain_hosts' => array_keys(array_filter(
+        config('collections.domains', []),
+        static fn (string $collection): bool => $collection === 'stcecilias',
+    )),
     'home' => [StceciliasController::class, 'home'],
     // Mirror viewer used for IIIF deep-zoom; the Mirador route is registered
     // by the registrar even though the legacy site renders its own
