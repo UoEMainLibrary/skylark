@@ -15,7 +15,7 @@
         <h3>University of Edinburgh</h3>
         <ul>
             <li>
-                <a href="{{ url('alumni/rosner') }}">Students of Medicine, 1762-1826</a>
+                <a href="{{ url('alumni/rosner') }}" >Students of Medicine, 1762-1826</a>
             </li>
             <li>
                 <a href="{{ url('alumni/medsample') }}">Students of Medicine (sample of 205), 1833-1846</a>
@@ -33,31 +33,31 @@
                 <a href="{{ url('alumni/femalegrad') }}">Female Medical Graduates, 1896-1900</a>
             </li>
             <li>
-                <a href="http://archives.lib.ed.ac.uk/alumni/ld.php" target = "_blank">Browse the full first Laureation &amp; Degrees Album (1587-1809) by year</a>
+                <a href="http://archives.lib.ed.ac.uk/alumni/ld.php">Browse the full first Laureation &amp; Degrees Album (1587-1809) by year</a>
             </li>
         </ul>
 
         <h3>Royal Dick Veterinary College</h3>
         <ul>
             <li>
-                <a href="{{ url('alumni//earlyvet') }}">Early Veterinary Graduates, 1825-1865</a>
+                <a href="{{ url('alumni/earlyvet') }}">Early Veterinary Graduates, 1825-1865</a>
             </li>
             <li>
-                <a href="{{ url('alumni//vetgrad') }}">Graduates in Veterinary Medicine, 1911-1955</a>
+                <a href="{{ url('alumni/vetgrad') }}">Graduates in Veterinary Medicine, 1911-1955</a>
             </li>
         </ul>
 
         <h3>New College</h3>
         <ul>
             <li>
-                <a href="{{ url('alumni//newcoll') }}">Students at New College, 1843-1943</a>
+                <a href="{{ url('alumni/newcoll') }}">Students at New College, 1843-1943</a>
             </li>
         </ul>
 
         <h3>Other</h3>
         <ul>
             <li>
-                <a href="{{ url('alumni//ww1roll') }}">University of Edinburgh: Roll of Honour, WW1</a>
+                <a href="{{ url('alumni/ww1roll') }}">University of Edinburgh: Roll of Honour, WW1</a>
             </li>
         </ul><!--
         <h3>Coming Soon</h3>

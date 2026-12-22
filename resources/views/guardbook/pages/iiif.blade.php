@@ -10,7 +10,7 @@
 
             <h3><img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/International_Image_Interoperability_Framework_logo.png" class="iiifstatic" title="IIIF logo" alt="IIIF logo"></h3>
             <p>
-                The University of Edinburgh has adopted <a href="http://iiif.io" title="IIIF site" target="_blank">IIIF</a>
+                The University of Edinburgh has adopted <a href="http://iiif.io" title="IIIF site" target="_blank">IIIF(opens in new tab)</a>
                 as our standard for image interoperability and workflow. This has a number of advantages for us, including:
             </p>
             <ul>
@@ -31,7 +31,7 @@
                 then you can add these images into these items by right-clicking on either of the logos to pick up the manifests.
             </p>
             <p>
-                Further information on IIIF available at <a href="http://iiif.io" title="IIIF site" target="_blank">iiif.io</a>.
+                Further information on IIIF available at <a href="http://iiif.io" title="IIIF site" target="_blank">the IIIF website (opens in new tab)</a>.
             </p>
         </div>
     </div>

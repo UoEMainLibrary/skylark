@@ -125,7 +125,7 @@
                                 rel="noopener noreferrer"
                                 class="downloadButton"
                             >
-                                Download {{$t_filename}}<span class="visually-hidden"> (opens in a new tab)</span>
+                                Download {{$t_filename}}(opens in a new tab)
                             </a>
                         @else
                             <div class="record-bitstreams">
