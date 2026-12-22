@@ -163,6 +163,6 @@ class PageController extends Controller
 
     public function ww1Roll()
     {
-        return view('alumni.pages.ww1roll');
+        return view('alumni.pages.ww1role');
     }
 }

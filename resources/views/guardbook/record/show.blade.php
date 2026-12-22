@@ -105,8 +105,9 @@
                 <iframe
                     src="{{ $pdfViewerSrc }}?url={{ $pdfAbsolute }}"
                     title="PDF Viewer"
-                    width="700"
-                    height="900">
+                    width="100%"
+                    height="900px"
+                    style= "object-fit: contain;>
                 </iframe>
 
                --}}
@@ -119,8 +120,9 @@
                 <iframe
                     src="{{ $proxyPdfUrl }}"
                     title="PDF Viewer"
-                    width="700"
-                    height="900">
+                    width="100%"
+                    height="900px"
+                    style="object-fit: contain;">
                 </iframe>
 
 
@@ -128,7 +130,7 @@
 
                 Click
                 <a href="{{ $proxyPdfUrl }}" target="_blank" rel="noopener noreferrer">
-                    {{ $filename }}<span class="visually-hidden"> (opens in a new tab)</span>
+                    {{ $filename }} (opens in a new tab)</span>
                 </a>
                 to download.
                 @if(function_exists('getBitstreamSize'))
@@ -152,7 +154,7 @@
         The PDFs are supplied under a Creative Commons CC-BY License: you may share and adapt for any purpose as long as attribution is given to the University of Edinburgh.
         Further information is available at
         <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
-            http://creativecommons.org/licenses/by/4.0/ (opens in a new tab)
+            the Creative Commons website (opens in a new tab)
         </a>
     </p>
 

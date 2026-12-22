@@ -44,7 +44,7 @@ h2 								{ font-size: 20pt; line-height: 36px; margin: 0 0 0 0; }
 h3 								{ color: #373B41; font-size: 16pt; line-height: 18px; margin: 0 0 9px 0; }
 h5                              {font-size: 16px;}
 
-h1.itemtitle 					{ font-family: 'Special Elite', cursive; font-size: 27px; line-height: 30px;
+h1.itemtitle 					{ font-family: 'Special Elite', sans-serif; font-size: 27px; line-height: 30px;
     margin: 15px 0 10px 0; position: relative; color: #373B41; }
 .left-title h1.itemtitle, .full-title h1.itemtitle
 { margin-top: 0; padding-top: 10px; }
@@ -92,7 +92,7 @@ header .container   { padding: 0;}
     float: left;
     color: #605F5F;
     text-rendering: optimizeLegibility;
-    font-family: 'IM Fell DW Pica', serif;
+    font-family: 'Alegreya Sans', sans-serif;
     font-weight: 700;
     font-style: normal;
     font-size: 47px;

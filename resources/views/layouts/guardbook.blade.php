@@ -101,7 +101,7 @@
         </script>
         <nav class="navbar navbar-default">
             <div class="container">
-                <div class="uoe-logo"></div>
+                <a href="https://www.ed.ac.uk" class="uoe-logo" title ="University of Edinburgh Homepage" alt="University of Edinburgh Logo"></a>
                 <div class="navbar-header">
                     <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
                         <span class="icon-bar"></span>

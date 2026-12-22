@@ -85,9 +85,9 @@
     <div id="container">
         <header>
             <div id="collection-title">
-                <a href="https://www.ed.ac.uk" class="uoelogo" title="The University of Edinburgh Home" target="_blank"><span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a href="https://www.ed.ac.uk" class="uoelogo" title="The University of Edinburgh Home(opens in a new tab)" target="_blank"></a>
                 <a href="{{ url('/alumni') }}" class="logo" title="University of Edinburgh Historical Alumni Home"></a>
-                <a href="{{ url('/alumni') }}" class="menulogo" title="University of Edinburgh Historical Alumni  Home"></a>
+                <a href="{{ url('/alumni') }}" class="menulogo" title="Female medical graduates of the University of Edinburgh in July 1906 (Home)"></a>
             </div>
             <div id="collection-search">
                 <form action="{{ url('/alumni/redirect') }}" method="post">
@@ -112,27 +112,27 @@
                 </div>
                 <div class="social-links">
                     <ul class="social-icons">
-                        <li><a href="https://www.facebook.com/crc.edinburgh" class="facebook-icon" target="_blank" title="CRC on Facebook"><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://twitter.com/CRC_EdUni" class="twitter-icon" target="_blank" title="CRC on Twitter"><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                        <li><a href="https://www.flickr.com/photos/crcedinburgh" class="flickr-icon" target="_blank" title="CRC on Flickr"><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-                        <li><a href="http://libraryblogs.is.ed.ac.uk/" class="wordpress-icon" target="_blank" title="L&UC Blogs"><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.facebook.com/crc.edinburgh" class="facebook-icon"  title="CRC on Facebook"></a></li>
+                        <li><a href="https://twitter.com/CRC_EdUni" class="twitter-icon"  title="CRC on Twitter"></a></li>
+                        <li><a href="https://www.flickr.com/photos/crcedinburgh" class="flickr-icon" title="CRC on Flickr"></a></li>
+                        <li><a href="http://libraryblogs.is.ed.ac.uk/" class="wordpress-icon" title="L&UC Blogs"></a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-disclaimer">
                 <div class="footer-logo">
-                    <a href="https://www.ed.ac.uk/schools-departments/information-services/about/organisation/library-and-collections" target="_blank" class="luclogo" title="Library &amp; University Collections Home"></a>
+                    <a href="https://www.ed.ac.uk/schools-departments/information-services/about/organisation/library-and-collections" class="luclogo" title="Library &amp; University Collections Home"></a>
                 </div>
                 <div class="footer-policies">
-                    <p>This collection is part of <a href="{{ url('/clds/home') }}" title="University Collections Home">University Collections</a>.</p>
-                    <p><a href="https://www.ed.ac.uk/about/website/privacy" title="Privacy and Cookies Link"  target="_blank">Privacy &amp; Cookies (opens in a new tab)</a>
+                    <p>This collection is part of <a href="{{ url('/home') }}" title="University Collections Home">University Collections</a>.</p>
+                    <p><a href="https://www.ed.ac.uk/about/website/privacy" title="Privacy and Cookies Link" >Privacy &amp; Cookies </a>
                         &nbsp;&nbsp;<a href="{{ url('/alumni/takedown') }}" title="Takedown Policy Link">Takedown Policy</a>
                         &nbsp;&nbsp;<a href="{{ url('/alumni/licensing') }}" title="Licensing and Copyright Link">Licensing &amp; Copyright</a>
-                        &nbsp;&nbsp;<a href="{{ url('/alumni/accessibility') }}" title="Website Accessibility Link" target="_blank">Accessibility (opens in a new tab)</a></p>
-                    <p>Unless explicitly stated otherwise, all material is copyright &copy; <?php echo date("Y"); ?> <a href="https://www.ed.ac.uk" title="University of Edinburgh Home" target="_blank">University of Edinburgh (opens in a new tab)</a>.</p>
+                        &nbsp;&nbsp;<a href="{{ url('/alumni/accessibility') }}" title="Website Accessibility Link" >Accessibility </a></p>
+                    <p>Unless explicitly stated otherwise, all material is copyright &copy; <?php echo date("Y"); ?> <a href="https://www.ed.ac.uk" title="University of Edinburgh Home" >University of Edinburgh </a>.</p>
                 </div>
                 <div class="is-logo">
-                    <a href="https://www.ed.ac.uk/information-services" target="_blank" class="islogo" title="University of Edinburgh Information Services Home"><span class="visually-hidden"> (opens in a new tab)</span></a>
+                    <a href="https://www.ed.ac.uk/information-services" class="islogo" title="University of Edinburgh Information Services Home"></a>
                 </div>
             </div>
         </footer>

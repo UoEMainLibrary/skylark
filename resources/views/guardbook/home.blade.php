@@ -9,7 +9,7 @@
        <a class="btn btn-default" href="{{ $collectionUrl('search/*:*') }}">View all volumes</a>
     </p>
     <div class="clearfix"></div>
-    <img src="{{ asset('collections/guardbook/images/0028709c.jpg')}}" alt="Guardbook example" class="img-responsive pull-right" />
+    <img src="{{ asset('collections/guardbook/images/0028709c.jpg')}}" alt="An example of a Guardbook" class="img-responsive pull-right" />
     <p>
     <div class="clearfix"></div>
     <br />
@@ -36,7 +36,7 @@
     <div class="clearfix"></div>
     <img src="{{ asset('collections/guardbook/images/CC-BY_icon.png')}}" alt="CC-BY attribution license" class="img-responsive" />
     <p>
-        The PDFs are supplied under a Creative Commons CC-BY License: you may share and adapt for any purpose as long as attribution is given to the University of Edinburgh. Further information is available at <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">http://creativecommons.org/licenses/by/4.0/ (opens in a new tab)</a>
+        The PDFs are supplied under a Creative Commons CC-BY License: you may share and adapt for any purpose as long as attribution is given to the University of Edinburgh. Further information is available at <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">the Creative Commons website (opens in a new tab)</a>
 
     </p>
 </div>
